@@ -6,7 +6,15 @@ public class Player : MonoBehaviour
     [SerializeField]
     private Character _character;
 
+    [SerializeField]
+    private PlayerInput _playerInput;
+
     private Vector2 _aimDirection = new Vector2(0, -1);
+
+    private InputAction _aimAction;
+    private InputAction _moveAction;
+    private InputAction _shootAction;
+    private InputAction _cleanAction;
 
     private void Awake()
     {
@@ -14,33 +22,68 @@ public class Player : MonoBehaviour
         {
             _character = GetComponent<Character>();
         }
+
+        if (_playerInput == null)
+        {
+            _playerInput = GetComponent<PlayerInput>();
+        }
+
+        _aimAction = _playerInput.actions["Aim"];
+        _moveAction = _playerInput.actions["Move"];
+        _shootAction = _playerInput.actions["Shoot"];
+        _cleanAction = _playerInput.actions["Clean"];
     }
 
-    private void OnMove(InputValue value)
+    private void Update()
     {
-        Debug.Log("move? " + value.Get<Vector2>());
-        _character.Move(value.Get<Vector2>());
+        Move(_moveAction.ReadValue<Vector2>());
+        Aim(_aimAction.ReadValue<Vector2>());
+
+        if (_shootAction.WasPressedThisFrame()) // TODO: or IsPressed for automatic fire
+        {
+            Shoot();
+        }
+
+        if (_cleanAction.IsPressed()) // TODO: or WasPressedThisFrame for semi auto fire
+        {
+            Clean();
+        }
     }
 
-    private void OnShoot(InputValue value)
+    private void Move(Vector2 moveVector)
     {
-        Debug.Log("shoot! " + value.Get<float>());
+        _character.Move(moveVector);
+    }
+
+    private void Shoot()
+    {
+        Debug.Log("shoot!");
         Debug.DrawRay(transform.position, _aimDirection, Color.red, 0.1f);
     }
 
-    private void OnClean(InputValue value)
+    private void Clean()
     {
-        Debug.Log("clean! " + value.Get<float>());
+        Debug.Log("clean!");
     }
 
-    private void OnAim(InputValue value)
+    private void Aim(Vector2 aimVector)
     {
+        var nextAimDirection = _aimDirection;
 
-        // if mouse
-        var screenPosition = value.Get<Vector2>();
-        var worldPosition = Camera.main.ScreenToWorldPoint(new Vector3(screenPosition.x, screenPosition.y, -Camera.main.transform.position.z));
-        _aimDirection = worldPosition - transform.position;
+        if (_playerInput.currentControlScheme == "Keyboard")
+        {
+            var screenPosition = aimVector;
+            var worldPosition = Camera.main.ScreenToWorldPoint(new Vector3(screenPosition.x, screenPosition.y, -Camera.main.transform.position.z));
+            nextAimDirection = worldPosition - transform.position;
+        }
+        else
+        {
+            nextAimDirection = aimVector;
+        }
 
-        Debug.Log("aim! " + _aimDirection);
+        if (nextAimDirection != Vector2.zero)
+        {
+            _aimDirection = nextAimDirection; // TODO: normalize? shouldn't matter
+        }
     }
 }

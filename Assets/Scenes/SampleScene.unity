@@ -440,6 +440,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
   _character: {fileID: 1538613760}
+  _playerInput: {fileID: 0}
 --- !u!58 &1538613762
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -564,7 +565,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.PlayerInput
   m_Actions: {fileID: -944628639613478452, guid: 529a753ded43f68458f0ac6d8e10a69d, type: 3}
-  m_NotificationBehavior: 0
+  m_NotificationBehavior: 2
   m_UIInputModule: {fileID: 0}
   m_DeviceLostEvent:
     m_PersistentCalls:
@@ -588,6 +589,10 @@ MonoBehaviour:
       m_Calls: []
     m_ActionId: 60ea3a24-669f-412c-b743-167271413841
     m_ActionName: 'Ground/Clean[/Mouse/rightButton]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: a091975b-9e42-4424-9bb3-d01943619e7b
+    m_ActionName: 'Ground/Aim[/Mouse/position]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: Ground
