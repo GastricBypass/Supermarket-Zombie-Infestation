@@ -68,7 +68,7 @@ public class Player : MonoBehaviour
 
     private void Aim(Vector2 aimVector)
     {
-        var nextAimDirection = _aimDirection;
+        var nextAimDirection = Vector2.zero;
 
         if (_playerInput.currentControlScheme == "Keyboard")
         {
@@ -83,7 +83,7 @@ public class Player : MonoBehaviour
 
         if (nextAimDirection != Vector2.zero)
         {
-            _aimDirection = nextAimDirection; // TODO: normalize? shouldn't matter
+            _aimDirection = nextAimDirection.normalized; // TODO: normalize? shouldn't matter
         }
     }
 }
