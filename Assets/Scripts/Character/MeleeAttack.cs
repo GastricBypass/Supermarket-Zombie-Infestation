@@ -9,12 +9,12 @@ public class MeleeAttack : Attack
 
     protected override void DoAttackInternal(Vector2 attackerPosition, Vector2 aimDirection)
     {
-        //var origin = attackerPosition + OffsetDistance * aimDirection;
-        var angle = Vector2.SignedAngle(attackerPosition, aimDirection);
+        var origin = attackerPosition + (aimDirection * OffsetDistance);
+        var angle = Vector2.SignedAngle(Vector2.up, aimDirection);
 
-        var boxcastHit = Physics2D.BoxCast(attackerPosition, Hitbox, angle, aimDirection, OffsetDistance, CollisionLayers);
+        var boxcastHit = Physics2D.BoxCast(origin, Hitbox, angle, aimDirection, 0, CollisionLayers);
 
-        DebugBoxCast(attackerPosition, Hitbox, angle, aimDirection, OffsetDistance, CollisionLayers, boxcastHit);
+        DebugBoxCast(origin, Hitbox, angle, aimDirection, 0, CollisionLayers, boxcastHit);
         //Physics2D.OverlapBox()
 
         if (boxcastHit.collider != null && boxcastHit.collider.TryGetComponent<Character>(out var character))

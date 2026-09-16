@@ -10,5 +10,6 @@ public class ProjectileAttack : Attack
     protected override void DoAttackInternal(Vector2 attackerPosition, Vector2 aimDirection)
     {
         // TODO
+        GameObject.Instantiate(ProjectilePrefab);
     }
 }
