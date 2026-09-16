@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -8,6 +9,9 @@ public class Player : MonoBehaviour
 
     [SerializeField]
     private PlayerInput _playerInput;
+
+    [SerializeField]
+    private LayerMask _attackLayerMask;
 
     private Vector2 _aimDirection = new Vector2(0, -1);
 
@@ -41,7 +45,7 @@ public class Player : MonoBehaviour
 
         if (_shootAction.WasPressedThisFrame()) // TODO: or IsPressed for automatic fire
         {
-            Shoot();
+            Attack();
         }
 
         if (_cleanAction.IsPressed()) // TODO: or WasPressedThisFrame for semi auto fire
@@ -55,10 +59,16 @@ public class Player : MonoBehaviour
         _character.Move(moveVector);
     }
 
-    private void Shoot()
+    private void Attack()
     {
         Debug.Log("shoot!");
         Debug.DrawRay(transform.position, _aimDirection, Color.red, 0.1f);
+
+        var raycastHit = Physics2D.Raycast(transform.position, _aimDirection, Mathf.Infinity, _attackLayerMask);
+        if (raycastHit.collider != null && raycastHit.collider.TryGetComponent<Character>(out var character))
+        {
+            character.TakeDamage(1);
+        }
     }
 
     private void Clean()
@@ -68,7 +78,7 @@ public class Player : MonoBehaviour
 
     private void Aim(Vector2 aimVector)
     {
-        var nextAimDirection = Vector2.zero;
+        Vector2 nextAimDirection;
 
         if (_playerInput.currentControlScheme == "Keyboard")
         {
@@ -83,7 +93,14 @@ public class Player : MonoBehaviour
 
         if (nextAimDirection != Vector2.zero)
         {
-            _aimDirection = nextAimDirection.normalized; // TODO: normalize? shouldn't matter
+            _aimDirection = nextAimDirection;//.normalized; // TODO: normalize? shouldn't matter
         }
     }
+}
+
+[Serializable]
+public struct Attack
+{
+    public float Damage;
+    public float Range;
 }
