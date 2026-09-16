@@ -10,7 +10,10 @@ public class Player : MonoBehaviour
     private PlayerInput _playerInput;
 
     [SerializeField]
-    private Attack _gunAttack;
+    private HitscanAttack _gunAttack;
+
+    [SerializeField]
+    private MeleeAttack _cleanAttack;
 
     private Vector2 _aimDirection = new Vector2(0, -1);
 
@@ -60,12 +63,12 @@ public class Player : MonoBehaviour
 
     private void Shoot()
     {
-        _gunAttack.Perform(transform.position, _aimDirection);
+        _gunAttack.DoAttack(transform.position, _aimDirection);
     }
 
     private void Clean()
     {
-        Debug.Log("clean!");
+        _cleanAttack.DoAttack(transform.position, _aimDirection);
     }
 
     private void Aim(Vector2 aimVector)

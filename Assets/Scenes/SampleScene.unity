@@ -409,12 +409,20 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 609107509}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 31ab0171a3e6b13449ff0ed139056347, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   _character: {fileID: 609107511}
+  _meleeAttack:
+    CollisionLayers:
+      serializedVersion: 2
+      m_Bits: 0
+    Damage: 0
+    Cooldown: 0
+    Hitbox: {x: 0, y: 0}
+    OffsetDistance: 0
 --- !u!61 &609107513
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -920,12 +928,20 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1354846040}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 31ab0171a3e6b13449ff0ed139056347, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   _character: {fileID: 1354846045}
+  _meleeAttack:
+    CollisionLayers:
+      serializedVersion: 2
+      m_Bits: 0
+    Damage: 0
+    Cooldown: 0
+    Hitbox: {x: 0, y: 0}
+    OffsetDistance: 0
 --- !u!1 &1538613758
 GameObject:
   m_ObjectHideFlags: 0
@@ -1006,13 +1022,20 @@ MonoBehaviour:
   _character: {fileID: 1538613760}
   _playerInput: {fileID: 0}
   _gunAttack:
-    Type: 1
-    Damage: 1
-    Range: 10
-    Cooldown: 0.5
     CollisionLayers:
       serializedVersion: 2
       m_Bits: 257
+    Damage: 1
+    Cooldown: 0.5
+    Range: 10
+  _cleanAttack:
+    CollisionLayers:
+      serializedVersion: 2
+      m_Bits: 257
+    Damage: 1
+    Cooldown: 0.5
+    Hitbox: {x: 1, y: 2}
+    OffsetDistance: 0.5
 --- !u!212 &1538613763
 SpriteRenderer:
   serializedVersion: 3
@@ -1251,12 +1274,20 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1594472524}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 31ab0171a3e6b13449ff0ed139056347, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   _character: {fileID: 1594472526}
+  _meleeAttack:
+    CollisionLayers:
+      serializedVersion: 2
+      m_Bits: 0
+    Damage: 0
+    Cooldown: 0
+    Hitbox: {x: 0, y: 0}
+    OffsetDistance: 0
 --- !u!61 &1594472528
 BoxCollider2D:
   m_ObjectHideFlags: 0
