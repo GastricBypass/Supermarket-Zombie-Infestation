@@ -1005,9 +1005,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Player
   _character: {fileID: 1538613760}
   _playerInput: {fileID: 0}
-  _attackLayerMask:
-    serializedVersion: 2
-    m_Bits: 257
+  _gunAttack:
+    Type: 1
+    Damage: 1
+    Range: 10
+    Cooldown: 0.5
+    CollisionLayers:
+      serializedVersion: 2
+      m_Bits: 257
 --- !u!212 &1538613763
 SpriteRenderer:
   serializedVersion: 3
