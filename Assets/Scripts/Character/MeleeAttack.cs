@@ -12,18 +12,20 @@ public class MeleeAttack : Attack
         var origin = attackerPosition + (aimDirection * OffsetDistance);
         var angle = Vector2.SignedAngle(Vector2.up, aimDirection);
 
-        var boxcastHit = Physics2D.BoxCast(origin, Hitbox, angle, aimDirection, 0, CollisionLayers);
+        var hitResults = Physics2D.OverlapBoxAll(origin, Hitbox, angle, CollisionLayers);
 
-        DebugBoxCast(origin, Hitbox, angle, aimDirection, 0, CollisionLayers, boxcastHit);
-        //Physics2D.OverlapBox()
+        DebugBoxCast(origin, Hitbox, angle, aimDirection, 0, CollisionLayers);
 
-        if (boxcastHit.collider != null && boxcastHit.collider.TryGetComponent<Character>(out var character))
+        foreach (var hit in hitResults)
         {
-            character.TakeDamage(Damage);
+            if (hit.TryGetComponent<Character>(out var character))
+            {
+                character.TakeDamage(Damage);
+            }
         }
     }
 
-    static public void DebugBoxCast(Vector2 origin, Vector2 size, float angle, Vector2 direction, float distance, int mask, RaycastHit2D hit)
+    static public void DebugBoxCast(Vector2 origin, Vector2 size, float angle, Vector2 direction, float distance, int mask)
     {
         //Setting up the points to draw the cast
         Vector2 p1, p2, p3, p4, p5, p6, p7, p8;
@@ -52,7 +54,7 @@ public class MeleeAttack : Attack
         p8 = p4 + realDistance;
 
         //Drawing the cast
-        Color castColor = hit ? Color.red : Color.green;
+        Color castColor = Color.green;
         Debug.DrawLine(p1, p2, castColor, 0.1f);
         Debug.DrawLine(p2, p3, castColor, 0.1f);
         Debug.DrawLine(p3, p4, castColor, 0.1f);
@@ -68,9 +70,5 @@ public class MeleeAttack : Attack
         Debug.DrawLine(p3, p7, Color.grey, 0.1f);
         Debug.DrawLine(p4, p8, Color.grey, 0.1f);
 
-        if (hit)
-        {
-            Debug.DrawLine(hit.point, hit.point + hit.normal.normalized * 0.2f, Color.yellow, 0.1f);
-        }
     }
 }
