@@ -63,12 +63,12 @@ public class Player : MonoBehaviour
 
     private void Shoot()
     {
-        _gunAttack.DoAttack(transform.position, _aimDirection);
+        _character.QueueAttack(_gunAttack, _aimDirection);
     }
 
     private void Clean()
     {
-        _cleanAttack.DoAttack(transform.position, _aimDirection);
+        _character.QueueAttack(_cleanAttack, _aimDirection);
     }
 
     private void Aim(Vector2 aimVector)

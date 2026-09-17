@@ -11,6 +11,9 @@ public class Character : MonoBehaviour
     [SerializeField]
     private float _maxHealth = 1;
 
+    private Vector2 _inputMoveDirection = Vector2.zero;
+    private Vector2 _inputAimDirection = Vector2.zero;
+    private Attack _inputAttack;
 
     private void Start()
     {
@@ -20,9 +23,25 @@ public class Character : MonoBehaviour
         }
     }
 
+    private void FixedUpdate()
+    {
+        _rigidbody.linearVelocity = _inputMoveDirection * _speed;
+        if (_inputAttack != null)
+        {
+            _inputAttack.DoAttack(transform.position, _inputAimDirection);
+            _inputAttack = null;
+        }
+    }
+
     public void Move(Vector2 direction)
     {
-        _rigidbody.linearVelocity = direction * _speed;
+        _inputMoveDirection = direction;
+    }
+
+    public void QueueAttack(Attack attack, Vector2 aimDirection)
+    {
+        _inputAttack = attack;
+        _inputAimDirection = aimDirection;
     }
 
     public void TakeDamage(float damage)
