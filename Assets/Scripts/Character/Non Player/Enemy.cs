@@ -4,11 +4,20 @@ public class Enemy : MonoBehaviour
 {
     [SerializeField]
     private Character _character;
-
     [SerializeField]
     private MeleeAttack _meleeAttack;
+    [SerializeField]
+    private float _idleSpeedMultiplier = 0.5f;
+    [SerializeField]
+    private Vector2 _idleMoveIntervalRange = new Vector2(2, 4);
+    [SerializeField]
+    private Vector2 _idleMoveDelayIntervalRange = new Vector2(1, 2);
 
     public Transform Target { get; set; }
+
+    private Vector2 _idleTargetDirection;
+    private float _idleMoveCountdown;
+    private float _idleMoveDelayCountdown;
 
     private void Awake()
     {
@@ -22,22 +31,52 @@ public class Enemy : MonoBehaviour
     {
         if (Target != null)
         {
-            var distance = Target.position - transform.position;
-            var aimDirection = distance.normalized;
+            ChaseTarget();
+        }
+        else
+        {
+            Idle();
+        }
+    }
 
-            if (distance.magnitude < _meleeAttack.Range)
+    private void ChaseTarget()
+    {
+        _character.MoveSpeedMultiplier = 1;
+
+        var distance = Target.position - transform.position;
+        var aimDirection = distance.normalized;
+
+        if (distance.magnitude < _meleeAttack.Range)
+        {
+            _character.QueueMove(Vector2.zero);
+            _character.QueueAttack(_meleeAttack, aimDirection);
+        }
+        else
+        {
+            _character.QueueMove(aimDirection);
+        }
+    }
+
+    private void Idle()
+    {
+        _idleMoveCountdown -= Time.deltaTime;
+        if (_idleMoveCountdown <= 0)
+        {
+            _character.QueueMove(Vector2.zero);
+            _idleMoveDelayCountdown -= Time.deltaTime;
+            if (_idleMoveCountdown < -_idleMoveDelayCountdown)
             {
-                _character.Move(Vector2.zero);
-                _character.QueueAttack(_meleeAttack, aimDirection);
-            }
-            else
-            {
-                _character.Move(aimDirection);
+                var randomX = Random.Range(-1f, 1f);
+                var randomY = Random.Range(-1f, 1f);
+                _idleTargetDirection = new Vector2(randomX, randomY).normalized;
+                _idleMoveCountdown = Random.Range(_idleMoveIntervalRange.x, _idleMoveIntervalRange.y);
+                _idleMoveDelayCountdown = Random.Range(_idleMoveDelayIntervalRange.x, _idleMoveDelayIntervalRange.y);
             }
         }
         else
         {
-            _character.Move(Vector2.zero);
+            _character.MoveSpeedMultiplier = _idleSpeedMultiplier;
+            _character.QueueMove(_idleTargetDirection);
         }
     }
 }

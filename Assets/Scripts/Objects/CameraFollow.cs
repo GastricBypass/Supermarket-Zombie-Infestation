@@ -7,6 +7,9 @@ public class CameraFollow : MonoBehaviour
 
     private void Update()
     {
-        transform.position = new Vector3 (_target.position.x, _target.position.y, transform.position.z);
+        if (_target != null)
+        {
+            transform.position = new Vector3(_target.position.x, _target.position.y, transform.position.z);
+        }
     }
 }

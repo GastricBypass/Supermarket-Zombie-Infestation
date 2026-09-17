@@ -15,6 +15,8 @@ public class Character : MonoBehaviour
     private Vector2 _inputAimDirection = Vector2.zero;
     private Attack _inputAttack;
 
+    public float MoveSpeedMultiplier { get; set; } = 1;
+
     private void Start()
     {
         if (_rigidbody == null)
@@ -25,7 +27,7 @@ public class Character : MonoBehaviour
 
     private void FixedUpdate()
     {
-        _rigidbody.linearVelocity = _inputMoveDirection * _speed;
+        _rigidbody.linearVelocity = _inputMoveDirection * _speed * MoveSpeedMultiplier;
         if (_inputAttack != null)
         {
             _inputAttack.DoAttack(transform.position, _inputAimDirection);
@@ -33,7 +35,7 @@ public class Character : MonoBehaviour
         }
     }
 
-    public void Move(Vector2 direction)
+    public void QueueMove(Vector2 direction)
     {
         _inputMoveDirection = direction;
     }

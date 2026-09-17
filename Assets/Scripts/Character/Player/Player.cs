@@ -58,7 +58,7 @@ public class Player : MonoBehaviour
 
     private void Move(Vector2 moveVector)
     {
-        _character.Move(moveVector);
+        _character.QueueMove(moveVector);
     }
 
     private void Shoot()

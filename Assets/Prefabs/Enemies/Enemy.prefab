@@ -30,7 +30,7 @@ Transform:
   m_GameObject: {fileID: 3984881010253904471}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 7.07, y: 2.91, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -167,6 +167,9 @@ MonoBehaviour:
     Cooldown: 1
     Hitbox: {x: 1, y: 1}
     OffsetDistance: 0.5
+  _idleSpeedMultiplier: 0.25
+  _idleMoveIntervalRange: {x: 2, y: 4}
+  _idleMoveDelayIntervalRange: {x: 1, y: 2}
 --- !u!114 &7012342188829100820
 MonoBehaviour:
   m_ObjectHideFlags: 0
