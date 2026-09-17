@@ -23,9 +23,21 @@ public class Enemy : MonoBehaviour
         if (Target != null)
         {
             var distance = Target.position - transform.position;
-            _character.Move(distance.normalized);
+            var aimDirection = distance.normalized;
 
-            //if (distance < _meleeAttack.)
+            if (distance.magnitude < _meleeAttack.Range)
+            {
+                _character.Move(Vector2.zero);
+                _character.QueueAttack(_meleeAttack, aimDirection);
+            }
+            else
+            {
+                _character.Move(aimDirection);
+            }
+        }
+        else
+        {
+            _character.Move(Vector2.zero);
         }
     }
 }

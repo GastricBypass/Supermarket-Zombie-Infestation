@@ -5,7 +5,8 @@ using System.Threading.Tasks;
 [Serializable]
 public abstract class Attack
 {
-    public LayerMask CollisionLayers;
+    public LayerMask DamageLayers;
+    public LayerMask BlockingLayers = PhysicsUtility.DefaultLayerMask;
     public float Damage;
     public float Cooldown;
 
