@@ -7,7 +7,7 @@ public class MeleeAttack : Attack
     public Vector2 Hitbox;
     public float OffsetDistance;
 
-    public float Range => OffsetDistance + Hitbox.y;
+    public float Range => OffsetDistance + (Hitbox.y / 2);
 
     protected override void DoAttackInternal(Vector2 attackerPosition, Vector2 aimDirection)
     {

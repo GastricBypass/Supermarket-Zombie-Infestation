@@ -13,7 +13,7 @@ public class Enemy : MonoBehaviour
     [SerializeField]
     private Vector2 _idleMoveDelayIntervalRange = new Vector2(1, 2);
 
-    public Transform Target { get; set; }
+    public Collider2D Target { get; set; }
 
     private Vector2 _idleTargetDirection;
     private float _idleMoveCountdown;
@@ -43,7 +43,8 @@ public class Enemy : MonoBehaviour
     {
         _character.MoveSpeedMultiplier = 1;
 
-        var distance = Target.position - transform.position;
+        var closestTargetPoint = Physics2D.Distance(Target, _character.Collider).pointA;
+        var distance = new Vector3(closestTargetPoint.x, closestTargetPoint.y, transform.position.z) - transform.position;
         var aimDirection = distance.normalized;
 
         if (distance.magnitude < _meleeAttack.Range)

@@ -25,12 +25,16 @@ public class Character : MonoBehaviour
     // this event could be static and we could subscribe to check WHO died? Is that any better?
     public event Action OnDeath; // TODO: This is going to eat performance to have events on so many enemies
 
+    public Collider2D Collider { get; private set; }
+
     private void Start()
     {
         if (_rigidbody == null)
         {
             _rigidbody = GetComponent<Rigidbody2D>();
         }
+
+        Collider = GetComponent<Collider2D>();
     }
 
     private void FixedUpdate()
