@@ -11,6 +11,10 @@ public class Character : MonoBehaviour
     private float _currentHealth = 1;
     [SerializeField]
     private float _maxHealth = 1;
+    [SerializeField]
+    private float _ammoReserve = 100;
+    [SerializeField]
+    private float _ammoReserveMax = 100;
 
     private Vector2 _inputMoveDirection = Vector2.zero;
     private Vector2 _inputAimDirection = Vector2.zero;
@@ -32,9 +36,9 @@ public class Character : MonoBehaviour
     private void FixedUpdate()
     {
         _rigidbody.linearVelocity = _inputMoveDirection * _speed * MoveSpeedMultiplier;
-        if (_inputAttack != null)
+        if (_inputAttack != null && _ammoReserve > _inputAttack.AmmoPerShot)
         {
-            _inputAttack.DoAttack(transform.position, _inputAimDirection);
+            _inputAttack.DoAttack(transform.position, _inputAimDirection, ReduceAmmo);
             _inputAttack = null;
         }
     }
@@ -58,6 +62,13 @@ public class Character : MonoBehaviour
             _currentHealth = 0;
             Die();
         }
+    }
+
+    private void ReduceAmmo(float amount)
+    {
+        _ammoReserve -= amount;
+        // TODO:
+        //OnAmmoChanged?.Invoke();
     }
 
     private void Die()

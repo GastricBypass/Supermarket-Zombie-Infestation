@@ -9,14 +9,16 @@ public abstract class Attack
     public LayerMask BlockingLayers = PhysicsUtility.DefaultLayerMask;
     public float Damage;
     public float Cooldown;
+    public float AmmoPerShot;
 
     protected bool _canAttack = true;
 
-    public void DoAttack(Vector2 attackerPosition, Vector2 aimDirection)
+    public void DoAttack(Vector2 attackerPosition, Vector2 aimDirection, Action<float> ReduceCharacterAmmo)
     {
         if (_canAttack)
         {
             DoAttackInternal(attackerPosition, aimDirection);
+            ReduceCharacterAmmo(AmmoPerShot);
             Task.Run(() => WaitForCooldown());
         }
     }
