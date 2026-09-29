@@ -44,13 +44,18 @@ public class Enemy : MonoBehaviour
         _character.MoveSpeedMultiplier = 1;
 
         var closestTargetPoint = Physics2D.Distance(Target, _character.Collider).pointA;
-        var distance = new Vector3(closestTargetPoint.x, closestTargetPoint.y, transform.position.z) - transform.position;
+        var distance = closestTargetPoint - (Vector2)transform.position;
         var aimDirection = distance.normalized;
+
+        if (aimDirection != Vector2.zero)
+        {
+            _character.QueueAim(aimDirection);
+        }
 
         if (distance.magnitude < _meleeAttack.Range)
         {
             _character.QueueMove(Vector2.zero);
-            _character.QueueAttack(_meleeAttack, aimDirection);
+            _character.QueueAttack(_meleeAttack);
         }
         else
         {
@@ -78,6 +83,7 @@ public class Enemy : MonoBehaviour
         {
             _character.MoveSpeedMultiplier = _idleSpeedMultiplier;
             _character.QueueMove(_idleTargetDirection);
+            _character.QueueAim(_idleTargetDirection);
         }
     }
 }

@@ -56,21 +56,6 @@ public class Player : MonoBehaviour
         }
     }
 
-    private void Move(Vector2 moveVector)
-    {
-        _character.QueueMove(moveVector);
-    }
-
-    private void Shoot()
-    {
-        _character.QueueAttack(_gunAttack, _aimDirection);
-    }
-
-    private void Clean()
-    {
-        _character.QueueAttack(_cleanAttack, _aimDirection);
-    }
-
     private void Aim(Vector2 aimVector)
     {
         Vector2 nextAimDirection;
@@ -88,7 +73,22 @@ public class Player : MonoBehaviour
 
         if (nextAimDirection != Vector2.zero)
         {
-            _aimDirection = nextAimDirection.normalized; // TODO: normalize? shouldn't matter
+            _character.QueueAim(nextAimDirection.normalized); // TODO: normalize? shouldn't matter
         }
+    }
+
+    private void Move(Vector2 moveVector)
+    {
+        _character.QueueMove(moveVector);
+    }
+
+    private void Shoot()
+    {
+        _character.QueueAttack(_gunAttack);
+    }
+
+    private void Clean()
+    {
+        _character.QueueAttack(_cleanAttack);
     }
 }

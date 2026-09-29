@@ -6,7 +6,7 @@ public class HitscanAttack : Attack
 {
     public float Range;
 
-    protected override void DoAttackInternal(Vector2 attackerPosition, Vector2 aimDirection)
+    public override void DoAttack(Vector2 attackerPosition, Vector2 aimDirection)
     {
         Debug.Log("shoot!");
         Debug.DrawRay(attackerPosition, aimDirection * Range, Color.red, 0.1f);

@@ -9,7 +9,7 @@ public class MeleeAttack : Attack
 
     public float Range => OffsetDistance + (Hitbox.y / 2);
 
-    protected override void DoAttackInternal(Vector2 attackerPosition, Vector2 aimDirection)
+    public override void DoAttack(Vector2 attackerPosition, Vector2 aimDirection)
     {
         var origin = attackerPosition + (aimDirection * OffsetDistance);
         var angle = Vector2.SignedAngle(Vector2.up, aimDirection);
