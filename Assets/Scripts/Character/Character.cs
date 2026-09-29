@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class Character : MonoBehaviour
@@ -16,6 +17,9 @@ public class Character : MonoBehaviour
     private Attack _inputAttack;
 
     public float MoveSpeedMultiplier { get; set; } = 1;
+
+    // this event could be static and we could subscribe to check WHO died? Is that any better?
+    public event Action OnDeath; // TODO: This is going to eat performance to have events on so many enemies
 
     private void Start()
     {
@@ -52,8 +56,22 @@ public class Character : MonoBehaviour
         if (_currentHealth <= 0)
         {
             _currentHealth = 0;
-            // TODO: die
-            Destroy(gameObject);
+            Die();
         }
+    }
+
+    private void Die()
+    {
+        //var deathEffects = GetComponents<OnDeathEffect>();
+        //foreach (var effect in deathEffects)
+        //{
+        //    effect.OnDeath();
+        //}
+
+        OnDeath?.Invoke();
+
+        // TODO: death animation, etc
+
+        Destroy(gameObject);
     }
 }
