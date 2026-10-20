@@ -18,6 +18,9 @@ public class EnemySpawner : MonoBehaviour
         {
             _sumOfOdds += _enemyPrefabs[i].SpawnOdds;
         }
+
+        // don't spawn on the first frame
+        _spawnCountdown = Random.Range(_spawnIntervalRange.x, _spawnIntervalRange.y);
     }
 
     private void FixedUpdate()
