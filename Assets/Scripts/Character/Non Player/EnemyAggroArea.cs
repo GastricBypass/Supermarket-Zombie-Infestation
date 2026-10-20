@@ -10,10 +10,10 @@ public class EnemyAggroArea : MonoBehaviour
 
     private void OnTriggerStay2D(Collider2D collision)
     {
-        if (_enemy.Target == null) // only find new targets if we don't currently have a target
+        if (_enemy.Target == null && collision.TryGetComponent<Player>(out _)) // only find new targets if we don't currently have a target
         {
             var hasLineOfSight = PhysicsUtility.HasLineOfSight(_enemy.transform.position, collision.transform.position, _visionBlockingLayers);
-            if (hasLineOfSight && collision.TryGetComponent<Player>(out _))
+            if (hasLineOfSight)
             {
                 _enemy.Target = collision;
             }
@@ -22,7 +22,7 @@ public class EnemyAggroArea : MonoBehaviour
 
     private void OnTriggerExit2D(Collider2D collision)
     {
-        if (_enemy.Target == collision.transform)
+        if (_enemy.Target == collision)
         {
             _enemy.Target = null;
         }
