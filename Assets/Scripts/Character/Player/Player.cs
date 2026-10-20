@@ -15,12 +15,11 @@ public class Player : MonoBehaviour
     [SerializeField]
     private MeleeAttack _cleanAttack;
 
-    private Vector2 _aimDirection = new Vector2(0, -1);
-
     private InputAction _aimAction;
     private InputAction _moveAction;
     private InputAction _shootAction;
     private InputAction _cleanAction;
+    private InputAction _interactAction;
 
     private void Awake()
     {
@@ -38,22 +37,15 @@ public class Player : MonoBehaviour
         _moveAction = _playerInput.actions["Move"];
         _shootAction = _playerInput.actions["Shoot"];
         _cleanAction = _playerInput.actions["Clean"];
+        _interactAction = _playerInput.actions["Interact"];
     }
 
     private void Update()
     {
         Move(_moveAction.ReadValue<Vector2>());
         Aim(_aimAction.ReadValue<Vector2>());
-
-        if (_shootAction.IsPressed()) // TODO: or WasPressedThisFrame for semi auto fire
-        {
-            Shoot();
-        }
-
-        if (_cleanAction.IsPressed())
-        {
-            Clean();
-        }
+        Attack();
+        Interact();
     }
 
     private void Aim(Vector2 aimVector)
@@ -82,13 +74,25 @@ public class Player : MonoBehaviour
         _character.QueueMove(moveVector);
     }
 
-    private void Shoot()
+    private void Attack()
     {
-        _character.QueueAttack(_gunAttack);
+        if (_shootAction.IsPressed()) // TODO: or WasPressedThisFrame for semi auto fire
+        {
+            _character.QueueAttack(_gunAttack);
+        }
+        else if (_cleanAction.IsPressed())
+        {
+            _character.QueueAttack(_cleanAttack);
+        }
     }
 
-    private void Clean()
+    private void Interact()
     {
-        _character.QueueAttack(_cleanAttack);
+        if (_interactAction.WasPressedThisFrame())
+        {
+            _character.StartInteract();
+        }
+
+        _character.SetInteract(_interactAction.IsPressed());
     }
 }

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Character : MonoBehaviour
@@ -23,6 +24,9 @@ public class Character : MonoBehaviour
     private float _attackDelayTime;
     private float _attackCooldownTime;
     private bool _attackPerformed;
+    private bool _interactHeld;
+
+    public List<Interactable> NearbyInteractables { get; private set; } = new List<Interactable>();
 
     public float MoveSpeedMultiplier { get; set; } = 1;
 
@@ -48,6 +52,12 @@ public class Character : MonoBehaviour
         if (_inputAttack != null)
         {
             RunAttack();
+        }
+
+        var interactable = GetNearestInteractable();
+        if (_interactHeld && interactable != null)
+        {
+            interactable.OnInteractionHeld(this);
         }
     }
 
@@ -75,6 +85,20 @@ public class Character : MonoBehaviour
         _attackCooldownTime = attack.Cooldown;
     }
 
+    public void SetInteract(bool interacting)
+    {
+        _interactHeld = interacting;
+    }
+
+    public void StartInteract()
+    {
+        var interactable = GetNearestInteractable();
+        if (interactable != null)
+        {
+            interactable.OnInteractionStarted(this);
+        }
+    }
+
     public void TakeDamage(float damage)
     {
         _currentHealth -= damage;
@@ -83,6 +107,16 @@ public class Character : MonoBehaviour
             _currentHealth = 0;
             Die();
         }
+    }
+
+    public void AddAmmo(float amount)
+    {
+        ChangeAmmo(_ammoReserve + amount);
+    }
+
+    public void ReduceAmmo(float amount)
+    {
+        ChangeAmmo(_ammoReserve - amount);
     }
 
     private void RunAttack()
@@ -115,9 +149,36 @@ public class Character : MonoBehaviour
         }
     }
 
-    private void ReduceAmmo(float amount)
+    private Interactable GetNearestInteractable()
     {
-        _ammoReserve -= amount;
+        var minDistance = float.MaxValue;
+        Interactable minDistanceInteractable = null;
+
+        foreach (var interactable in NearbyInteractables)
+        {
+            var distance = Vector3.Distance(interactable.transform.position, transform.position);
+            if (distance < minDistance)
+            {
+                minDistance = distance;
+                minDistanceInteractable = interactable;
+            }
+        }
+
+        return minDistanceInteractable;
+    }
+
+    private void ChangeAmmo(float amount)
+    {
+        if (amount > _ammoReserveMax)
+        {
+            amount = _ammoReserveMax;
+        }
+        if (amount < 0)
+        {
+            amount = 0;
+        }
+
+        _ammoReserve = amount;
         // TODO: update ammo display with events
         //OnAmmoChanged?.Invoke();
     }

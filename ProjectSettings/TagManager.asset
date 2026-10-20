@@ -12,7 +12,7 @@ TagManager:
   - Water
   - UI
   - Player
-  - 
+  - PlayerInteractable
   - Enemy
   - Enemy Vision
   - Enemy Spawner
