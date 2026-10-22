@@ -20,11 +20,16 @@ public class MeleeAttack : Attack
 
         foreach (var hit in hitResults)
         {
-            // TODO fix so you can't attack through walls.
-            if (PhysicsUtility.HasLineOfSight(attackerPosition, hit.transform.position, BlockingLayers) &&
-                hit.TryGetComponent<Character>(out var character))
+            if (hit.TryGetComponent<Character>(out var character) &&
+                PhysicsUtility.HasLineOfSight(attackerPosition, hit.transform.position, BlockingLayers)
+                )
             {
                 character.TakeDamage(Damage);
+            }
+
+            if (hit.TryGetComponent<CleanableSprite>(out var cleanableSprite))
+            {
+                cleanableSprite.SetAreaClean(origin, Hitbox, angle);
             }
         }
     }
