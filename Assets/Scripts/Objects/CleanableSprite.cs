@@ -4,6 +4,8 @@ public class CleanableSprite : MonoBehaviour
 {
     [SerializeField]
     private SpriteMask _mask;
+    [SerializeField]
+    private SpriteRenderer _sourceSprite;
 
     private Color[] _colors;
     private int _width;
@@ -16,11 +18,29 @@ public class CleanableSprite : MonoBehaviour
             _mask = GetComponent<SpriteMask>();
         }
 
-        //var sourceSprite = GetComponent<SpriteRenderer>().sprite;
+        if (_sourceSprite == null)
+        {
+            _sourceSprite = GetComponent<SpriteRenderer>();
+        }
+
+        var sprite = _sourceSprite.sprite;
 
         //_mask.sprite.texture.Reinitialize(sourceSprite.texture.width, sourceSprite.texture.height);
         //_mask.sprite.texture.Apply();
 
+        //var newTexture = new Texture2D(sourceSprite.texture.width, sourceSprite.texture.height);
+        //Graphics.CopyTexture(_mask.sprite.texture, newTexture);
+
+        var newTexture = new Texture2D(sprite.texture.width, sprite.texture.height, TextureFormat.ARGB32, true);
+
+        newTexture.name = "generated mask texture";
+        newTexture.Apply();
+
+        // doesn't seem to actually change _mask.sprite.texture
+        //Graphics.CopyTexture(newTexture, _mask.sprite.texture);
+
+        // this is actually working as it's set up in Start, but for some reason it doesn't make the mask work as the texture changes
+        _mask.sprite = Sprite.Create(newTexture, sprite.rect, sprite.pivot, sprite.pixelsPerUnit);
         _colors = _mask.sprite.texture.GetPixels();
         _width = _mask.sprite.texture.width;
         _height = _mask.sprite.texture.height;
@@ -33,11 +53,11 @@ public class CleanableSprite : MonoBehaviour
         for (int i = 0; i < _colors.Length; ++i)
         {
             // TODO: Maybe more efficient to make a new array depending on how the colors are initialized;
-            _colors[i] = Color.clear;
+            _colors[i] = Color.white;
         }
 
         _mask.sprite.texture.SetPixels(_colors);
-        _mask.sprite.texture.Apply(false);
+        _mask.sprite.texture.Apply();
     }
 
     public void DrawOnMask(int cx, int cy, int r)
@@ -83,7 +103,7 @@ public class CleanableSprite : MonoBehaviour
         }
 
         _mask.sprite.texture.SetPixels(_colors);
-        _mask.sprite.texture.Apply(false);
+        _mask.sprite.texture.Apply(); // TODO: it seems to be setting right but it's not actually making the update
     }
 
     // TODO: Needlessly explicit, delete
