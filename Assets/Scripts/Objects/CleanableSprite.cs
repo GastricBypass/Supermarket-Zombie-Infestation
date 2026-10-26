@@ -43,7 +43,11 @@ public class CleanableSprite : MonoBehaviour
         //Graphics.CopyTexture(newTexture, _mask.sprite.texture);
 
         // this is actually working as it's set up in Start, but for some reason it doesn't make the mask work as the texture changes
-        _mask.sprite = Sprite.Create(newTexture, sprite.rect, sprite.pivot, sprite.pixelsPerUnit);
+        var pivot = new Vector2(0.5f, 0.5f);
+        var sizeX = _sourceSprite.size.x * sprite.pixelsPerUnit;
+        var sizeY = _sourceSprite.size.y * sprite.pixelsPerUnit;
+        var rect = new Rect(Vector2.zero, new Vector2(sizeX, sizeY));
+        _mask.sprite = Sprite.Create(newTexture, rect, pivot, sprite.pixelsPerUnit);
         _colors = _mask.sprite.texture.GetPixels();
         _width = _mask.sprite.texture.width;
         _height = _mask.sprite.texture.height;
