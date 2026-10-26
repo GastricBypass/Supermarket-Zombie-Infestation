@@ -31,7 +31,10 @@ public class CleanableSprite : MonoBehaviour
         //var newTexture = new Texture2D(sourceSprite.texture.width, sourceSprite.texture.height);
         //Graphics.CopyTexture(_mask.sprite.texture, newTexture);
 
-        var newTexture = new Texture2D(sprite.texture.width, sprite.texture.height, TextureFormat.ARGB32, true);
+        var newTexture = new Texture2D(sprite.texture.width, sprite.texture.height, TextureFormat.RGBA32, false);
+        newTexture.alphaIsTransparency = true;
+        newTexture.wrapMode = TextureWrapMode.Clamp;
+        newTexture.ignoreMipmapLimit = false;
 
         newTexture.name = "generated mask texture";
         newTexture.Apply();

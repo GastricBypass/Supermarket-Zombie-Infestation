@@ -969,7 +969,7 @@ SpriteMask:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: c25fbca7bd686084585fc2d60ab8c9df, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 551fa1ba3d6a4f84f8ebe99d91cd57c1, type: 3}
   m_MaskAlphaCutoff: 0.2
   m_FrontSortingLayerID: 0
   m_BackSortingLayerID: 0
@@ -1067,7 +1067,7 @@ GameObject:
   - component: {fileID: 429230005}
   - component: {fileID: 429230004}
   m_Layer: 0
-  m_Name: 2- temp shelf
+  m_Name: 2- temp shelf - clean
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
