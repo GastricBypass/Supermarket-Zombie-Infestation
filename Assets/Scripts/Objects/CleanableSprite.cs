@@ -5,7 +5,9 @@ public class CleanableSprite : MonoBehaviour
     [SerializeField]
     private SpriteMask _mask;
 
+    [SerializeField]
     private SpriteRenderer _sourceSprite;
+
     private Color[] _colors;
     private int _width;
     private int _height;
@@ -16,11 +18,14 @@ public class CleanableSprite : MonoBehaviour
         {
             _mask = GetComponent<SpriteMask>();
         }
+        if (_sourceSprite == null)
+        {
+            _sourceSprite = GetComponent<SpriteRenderer>();
+        }
+
 
         // Initialize new sprite based on the attached sprite renger for the mask to use.
         // The CleanableSprite process will make edits to the sprite, we don't want to alter the original.
-        _sourceSprite = GetComponent<SpriteRenderer>();
-
         var sprite = _sourceSprite.sprite;
 
         var newTexture = new Texture2D(sprite.texture.width, sprite.texture.height, TextureFormat.RGBA32, false);
@@ -43,7 +48,7 @@ public class CleanableSprite : MonoBehaviour
         for (int i = 0; i < _colors.Length; ++i)
         {
             // TODO: Maybe more efficient to make a new array depending on how the colors are initialized;
-            _colors[i] = Color.white;
+            _colors[i] = Color.clear;
         }
 
         _mask.sprite.texture.SetPixels(_colors);
@@ -78,21 +83,43 @@ public class CleanableSprite : MonoBehaviour
 
     public void SetAreaClean(Vector2 centerPosition, Vector2 areaSize, float angle, bool clean = true)
     {
-        //for (int x = 0; x < _width; x++)
-        //{
-        //    for (int y = 0; y < _height; y++)
-        //    {
+        // TODO: This is very inefficient, noticing significant slowdown when cleaning and profiler catches it
+        // Can we do better than setting every pixel of the sprite?
+        // Is it even better to do that much less? Bigger areas will still slow things down.
+        // Maybe something to do with setting an approximate area?
 
-        //    }
-        //}
+        // TODO: This is not working when the size of the sprite is anything but its normal pixel size. 
+        // We either need to commit to exactly consistent sizes for cleanable items or I need to figure this out.
+        var radians = -angle * Mathf.Deg2Rad;
+        var cos = Mathf.Cos(radians);
+        var sin = Mathf.Sin(radians);
+        var areaMin = new Vector2(-areaSize.x / 2, -areaSize.y / 2);
+        var areaMax = new Vector2(areaSize.x / 2, areaSize.y / 2);
 
-        for (int i = 0; i < _colors.Length; ++i)
+        for (int y = 0; y < _height; y++)
         {
-            // TODO: Maybe more efficient to make a new array depending on how the colors are initialized;
-            _colors[i] = _colors[i] == Color.white ? Color.clear : Color.white;
+            for (int x = 0; x < _width; x++)
+            {
+                var xPoint = ((x / (float)_width) * _sourceSprite.size.x) - (_sourceSprite.size.x / 2);
+                var yPoint = ((y / (float)_height) * _sourceSprite.size.y) - (_sourceSprite.size.y / 2);
+
+                var worldPoint = new Vector2(xPoint, yPoint) + (Vector2)transform.position;
+
+                // check local space of the area
+                var positionToArea = worldPoint - centerPosition;
+                var localX = positionToArea.x * cos - positionToArea.y * sin;
+                var localY = positionToArea.x * sin + positionToArea.y * cos;
+
+                if (localX >= areaMin.x && localX <= areaMax.x &&
+                    localY >= areaMin.y && localY <= areaMax.y)
+                {
+                    var colorIndex = y * _width + x;
+                    _colors[colorIndex] = clean ? Color.white : Color.clear;
+                }
+            }
         }
 
         _mask.sprite.texture.SetPixels(_colors);
-        _mask.sprite.texture.Apply(); // TODO: it seems to be setting right but it's not actually making the update
+        _mask.sprite.texture.Apply();
     }
 }
