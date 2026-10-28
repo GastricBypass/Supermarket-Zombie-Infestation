@@ -2049,7 +2049,7 @@ GameObject:
   - component: {fileID: 692266969}
   - component: {fileID: 692266968}
   - component: {fileID: 692266967}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: temp shelf - dirty
   m_TagString: Untagged
   m_Icon: {fileID: 0}
