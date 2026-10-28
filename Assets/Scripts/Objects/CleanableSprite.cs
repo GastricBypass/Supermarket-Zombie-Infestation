@@ -96,15 +96,13 @@ public class CleanableSprite : MonoBehaviour
         var areaMin = new Vector2(-areaSize.x / 2, -areaSize.y / 2);
         var areaMax = new Vector2(areaSize.x / 2, areaSize.y / 2);
 
-        var xScale = _sourceSprite.size.x / (_width / _sourceSprite.sprite.pixelsPerUnit);
-        var yScale = _sourceSprite.size.y / (_height / _sourceSprite.sprite.pixelsPerUnit);
-
         for (int y = 0; y < _height; y++)
         {
             for (int x = 0; x < _width; x++)
             {
-                var xPoint = ((x / (float)_width) * _sourceSprite.size.x) / xScale - (_sourceSprite.size.x / 2);
-                var yPoint = ((y / (float)_height) * _sourceSprite.size.y) / yScale - (_sourceSprite.size.y / 2);
+                // x / pixelsPerUnit is a distillation of two scale calculations, they cancel out (see commit)
+                var xPoint = x / _sourceSprite.sprite.pixelsPerUnit - (_sourceSprite.size.x / 2);
+                var yPoint = y / _sourceSprite.sprite.pixelsPerUnit - (_sourceSprite.size.y / 2);
 
                 var worldPoint = new Vector2(xPoint, yPoint) + (Vector2)transform.position;
 
