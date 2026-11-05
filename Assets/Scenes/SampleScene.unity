@@ -2271,8 +2271,8 @@ GameObject:
   - component: {fileID: 659694594}
   - component: {fileID: 659694593}
   - component: {fileID: 659694592}
-  - component: {fileID: 659694591}
   - component: {fileID: 659694590}
+  - component: {fileID: 659694595}
   m_Layer: 10
   m_Name: 4 - temp shelf - dirty
   m_TagString: Untagged
@@ -2326,20 +2326,6 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 4, y: 2}
   m_EdgeRadius: 0
---- !u!114 &659694591
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 659694589}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7d4d455aea199fc48898e85775806f7b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CleanableSprite
-  _mask: {fileID: 659694592}
-  _sourceSprite: {fileID: 0}
 --- !u!331 &659694592
 SpriteMask:
   m_ObjectHideFlags: 0
@@ -2467,13 +2453,25 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 659694589}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 15, y: 2, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 2108447905}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &659694595
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 659694589}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e952428c645d55b4d8fa17f6f7d85023, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CleanableSpriteV3
 --- !u!1 &692266966
 GameObject:
   m_ObjectHideFlags: 0
@@ -7948,7 +7946,8 @@ Transform:
   m_LocalPosition: {x: 15, y: 2, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 659694594}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &2120716408
@@ -8134,6 +8133,5 @@ SceneRoots:
   - {fileID: 1444814761}
   - {fileID: 2091170386}
   - {fileID: 2108447905}
-  - {fileID: 659694594}
   - {fileID: 1198165839}
   - {fileID: 692266971}

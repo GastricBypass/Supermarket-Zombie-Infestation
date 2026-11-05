@@ -155,10 +155,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c6172f505ba297441972603f2038ec11, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Character
-  _rigidbody: {fileID: 6076947635153341576}
-  _speed: 5
   _currentHealth: 50
   _maxHealth: 50
+  _rigidbody: {fileID: 6076947635153341576}
+  _speed: 5
   _ammoReserve: 100
   _ammoReserveMax: 100
 --- !u!114 &1234426602920634431
@@ -200,6 +200,7 @@ MonoBehaviour:
     Cooldown: 0.1
     Hitbox: {x: 1, y: 3}
     OffsetDistance: 1.5
+    _cleanAreaMaskPrefab: {fileID: 4691963365561415729, guid: df6aa7d4880d63943829035fed910e1b, type: 3}
 --- !u!114 &1727324071159020740
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -241,6 +242,10 @@ MonoBehaviour:
       m_Calls: []
     m_ActionId: a091975b-9e42-4424-9bb3-d01943619e7b
     m_ActionName: 'Ground/Aim[/Mouse/position]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 0c0c8779-f187-4fbb-b7b2-f1cf8c889e53
+    m_ActionName: 'Ground/Interact[/Keyboard/e]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: Ground
