@@ -2,16 +2,12 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Character : MonoBehaviour
+public class Character : Damageable
 {
     [SerializeField]
     private Rigidbody2D _rigidbody;
     [SerializeField]
     private float _speed = 2;
-    [SerializeField]
-    private float _currentHealth = 1;
-    [SerializeField]
-    private float _maxHealth = 1;
     [SerializeField]
     private float _ammoReserve = 100;
     [SerializeField]
@@ -54,10 +50,10 @@ public class Character : MonoBehaviour
             RunAttack();
         }
 
-        var interactable = GetNearestInteractable();
-        if (_interactHeld && interactable != null)
+        if (_interactHeld)
         {
-            interactable.OnInteractionHeld(this);
+            var interactable = GetNearestInteractable();
+            interactable?.OnInteractionHeld(this);
         }
     }
 
@@ -96,16 +92,6 @@ public class Character : MonoBehaviour
         if (interactable != null)
         {
             interactable.OnInteractionStarted(this);
-        }
-    }
-
-    public void TakeDamage(float damage)
-    {
-        _currentHealth -= damage;
-        if (_currentHealth <= 0)
-        {
-            _currentHealth = 0;
-            Die();
         }
     }
 
@@ -183,7 +169,7 @@ public class Character : MonoBehaviour
         //OnAmmoChanged?.Invoke();
     }
 
-    private void Die()
+    public override void Die()
     {
         //var deathEffects = GetComponents<OnDeathEffect>();
         //foreach (var effect in deathEffects)

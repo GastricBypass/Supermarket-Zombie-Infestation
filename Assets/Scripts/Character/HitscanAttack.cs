@@ -13,9 +13,9 @@ public class HitscanAttack : Attack
 
         var collisionLayers = DamageLayers | BlockingLayers; // blocking layers will block the raycast when added
         var raycastHit = Physics2D.Raycast(attackerPosition, aimDirection, Range, collisionLayers);
-        if (raycastHit.collider != null && raycastHit.collider.TryGetComponent<Character>(out var character))
+        if (raycastHit.collider != null && raycastHit.collider.TryGetComponent<Damageable>(out var damageable))
         {
-            character.TakeDamage(Damage);
+            damageable.TakeDamage(Damage);
         }
     }
 }

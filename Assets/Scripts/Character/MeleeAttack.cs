@@ -20,11 +20,10 @@ public class MeleeAttack : Attack
 
         foreach (var hit in hitResults)
         {
-            if (hit.TryGetComponent<Character>(out var character) &&
-                PhysicsUtility.HasLineOfSight(attackerPosition, hit.transform.position, BlockingLayers)
-                )
+            if (hit.TryGetComponent<Damageable>(out var damageable) &&
+                PhysicsUtility.HasLineOfSight(attackerPosition, hit.transform.position, BlockingLayers))
             {
-                character.TakeDamage(Damage);
+                damageable.TakeDamage(Damage);
             }
 
             if (hit.TryGetComponent<CleanableSprite>(out var cleanableSprite))
