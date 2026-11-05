@@ -104,12 +104,12 @@ public class CleanableSprite : MonoBehaviour
                 var xPoint = x / _sourceSprite.sprite.pixelsPerUnit - (_sourceSprite.size.x / 2);
                 var yPoint = y / _sourceSprite.sprite.pixelsPerUnit - (_sourceSprite.size.y / 2);
 
-                var worldPoint = new Vector2(xPoint, yPoint) + (Vector2)transform.position;
+                // convert x and y to the local space of the area
+                var shiftedX = xPoint + transform.position.x - centerPosition.x;
+                var shiftedY = yPoint + transform.position.y - centerPosition.y;
 
-                // check local space of the area
-                var positionToArea = worldPoint - centerPosition;
-                var localX = positionToArea.x * cos - positionToArea.y * sin;
-                var localY = positionToArea.x * sin + positionToArea.y * cos;
+                var localX = shiftedX * cos - shiftedY * sin;
+                var localY = shiftedX * sin + shiftedY * cos;
 
                 if (localX >= areaMin.x && localX <= areaMax.x &&
                     localY >= areaMin.y && localY <= areaMax.y)
