@@ -26,9 +26,6 @@ public class Character : Damageable
 
     public float MoveSpeedMultiplier { get; set; } = 1;
 
-    // this event could be static and we could subscribe to check WHO died? Is that any better?
-    public event Action OnDeath; // TODO: This is going to eat performance to have events on so many enemies
-
     public Collider2D Collider { get; private set; }
 
     private void Start()
@@ -171,13 +168,7 @@ public class Character : Damageable
 
     public override void Die()
     {
-        //var deathEffects = GetComponents<OnDeathEffect>();
-        //foreach (var effect in deathEffects)
-        //{
-        //    effect.OnDeath();
-        //}
-
-        OnDeath?.Invoke();
+        base.Die();
 
         // TODO: death animation, etc
 

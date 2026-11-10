@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 5349367512558359878}
   - component: {fileID: 3943173511198871195}
   - component: {fileID: 758435050315796699}
+  - component: {fileID: -9199597122293937364}
   m_Layer: 10
   m_Name: Enemy Spawner
   m_TagString: Untagged
@@ -144,10 +145,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c6172f505ba297441972603f2038ec11, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Character
-  _rigidbody: {fileID: 0}
-  _speed: 0
   _currentHealth: 2
   _maxHealth: 2
+  _rigidbody: {fileID: 0}
+  _speed: 0
+  _ammoReserve: 100
+  _ammoReserveMax: 100
 --- !u!50 &3943173511198871195
 Rigidbody2D:
   serializedVersion: 5
@@ -193,3 +196,17 @@ MonoBehaviour:
   - EnemyPrefab: {fileID: 2927515055281365234, guid: 67f1ecbe3bc865f4ea8660af42ca456a, type: 3}
     SpawnOdds: 0.1
   _spawnIntervalRange: {x: 5, y: 10}
+--- !u!114 &-9199597122293937364
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 866657030049236020}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01052c56a232a0341a111907cfb186b5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Mess
+  _damageable: {fileID: 5349367512558359878}
+  _messValue: 1

@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System;
+using UnityEngine;
 
 public abstract class Damageable : MonoBehaviour
 {
@@ -7,8 +8,19 @@ public abstract class Damageable : MonoBehaviour
     [SerializeField]
     protected float _maxHealth = 1;
 
+    // this event could be static and we could subscribe to check WHO died? Is that any better?
+    // or we could bring in a DeathEffect class and give this class a list of those to run on death
+    public event Action OnDeath; // TODO: This is going to eat performance to have events on so many enemies
+
     public virtual void TakeDamage(float damage)
     {
+        if (_currentHealth == 0 && damage >= 0)
+        {
+            // if we're already dead, don't constantly trigger the OnDeath effects
+            // but allow the damageable to be healed if the damage is negative.
+            return;
+        }
+
         _currentHealth -= damage;
 
         if (_currentHealth <= 0)
@@ -30,6 +42,6 @@ public abstract class Damageable : MonoBehaviour
 
     public virtual void Die()
     {
-        // no-op
+        OnDeath?.Invoke();
     }
 }
