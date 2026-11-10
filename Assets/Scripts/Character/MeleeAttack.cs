@@ -28,16 +28,6 @@ public class MeleeAttack : Attack
             {
                 damageable.TakeDamage(Damage);
             }
-
-            if (hit.TryGetComponent<CleanableSprite>(out var cleanableSprite))
-            {
-                cleanableSprite.SetAreaClean(origin, Hitbox, angle);
-            }
-
-            if (hit.TryGetComponent<CleanableSpriteV3>(out _))
-            {
-                GameObject.Instantiate(_cleanAreaMaskPrefab, origin, Quaternion.Euler(0, 0, angle));
-            }
         }
     }
 }
