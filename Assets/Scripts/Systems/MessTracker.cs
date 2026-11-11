@@ -1,7 +1,10 @@
+using System;
 using UnityEngine;
 
 public class MessTracker : MonoBehaviour
 {
+    public Action OnMessRemainingChanged;
+
     private static MessTracker _instance;
     public static MessTracker Instance
     {
@@ -16,5 +19,22 @@ public class MessTracker : MonoBehaviour
         }
     }
 
-    public float MessRemaining;
+    private float _messRemaining = 0;
+    public float MessRemaining
+    {
+        get
+        {
+            return _messRemaining;
+        }
+        set
+        {
+            _messRemaining = value;
+            OnMessRemainingChanged?.Invoke();
+        }
+    }
+
+    private void OnDestroy()
+    {
+        _instance = null;
+    }
 }

@@ -11,6 +11,7 @@ public abstract class Damageable : MonoBehaviour
     // this event could be static and we could subscribe to check WHO died? Is that any better?
     // or we could bring in a DeathEffect class and give this class a list of those to run on death
     public event Action OnDeath; // TODO: This is going to eat performance to have events on so many enemies
+    public event Action OnHealthChanged;
 
     public virtual void TakeDamage(float damage)
     {
@@ -33,6 +34,8 @@ public abstract class Damageable : MonoBehaviour
         {
             _currentHealth = _maxHealth;
         }
+
+        OnHealthChanged?.Invoke();
     }
 
     public virtual void Heal(float amount)

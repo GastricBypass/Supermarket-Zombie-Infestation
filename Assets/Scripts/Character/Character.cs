@@ -22,13 +22,20 @@ public class Character : Damageable
     private bool _attackPerformed;
     private bool _interactHeld;
 
+    public Action OnAmmoChanged;
+
+    public float MaxHealth => _maxHealth;
+    public float CurrentHealth => _currentHealth;
+    public float MaxAmmo => _ammoReserveMax;
+    public float CurrentAmmo => _ammoReserve;
+
     public List<Interactable> NearbyInteractables { get; private set; } = new List<Interactable>();
 
     public float MoveSpeedMultiplier { get; set; } = 1;
 
     public Collider2D Collider { get; private set; }
 
-    private void Start()
+    private void Awake()
     {
         if (_rigidbody == null)
         {
@@ -163,7 +170,7 @@ public class Character : Damageable
 
         _ammoReserve = amount;
         // TODO: update ammo display with events
-        //OnAmmoChanged?.Invoke();
+        OnAmmoChanged?.Invoke();
     }
 
     public override void Die()

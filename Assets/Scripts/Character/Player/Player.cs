@@ -21,6 +21,22 @@ public class Player : MonoBehaviour
     private InputAction _cleanAction;
     private InputAction _interactAction;
 
+    private static Player _instance;
+    public static Player Instance
+    {
+        get
+        {
+            if (_instance == null)
+            {
+                _instance = FindAnyObjectByType<Player>();
+            }
+
+            return _instance;
+        }
+    }
+
+    public Character Character => _character;
+
     private void Awake()
     {
         if (_character == null)
@@ -46,6 +62,11 @@ public class Player : MonoBehaviour
         Aim(_aimAction.ReadValue<Vector2>());
         Attack();
         Interact();
+    }
+
+    private void OnDestroy()
+    {
+        _instance = null;
     }
 
     private void Aim(Vector2 aimVector)

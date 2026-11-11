@@ -23,7 +23,6 @@ public class DetailCleanableSprite : MonoBehaviour
             _sourceSprite = GetComponent<SpriteRenderer>();
         }
 
-
         // Initialize new sprite based on the attached sprite renger for the mask to use.
         // The CleanableSprite process will make edits to the sprite, we don't want to alter the original.
         var sprite = _sourceSprite.sprite;
