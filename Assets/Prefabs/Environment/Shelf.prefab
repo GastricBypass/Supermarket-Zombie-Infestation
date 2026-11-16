@@ -300,7 +300,7 @@ MonoBehaviour:
   _maxHealth: 1
   _fullHealthSprite: {fileID: 21300000, guid: d59f67ad7d7a5c64e906c0c9cb5acbe6, type: 3}
   _halfHealthSprite: {fileID: 21300000, guid: a05b94bce3e75ed4aa2d6c9fa9f7ddc9, type: 3}
-  _noHealthSprite: {fileID: 0}
+  _noHealthSprite: {fileID: 21300000, guid: c25fbca7bd686084585fc2d60ab8c9df, type: 3}
   _renderer: {fileID: 2627157848705990086}
 --- !u!114 &9169736632168943428
 MonoBehaviour:
@@ -473,7 +473,7 @@ MonoBehaviour:
   _maxHealth: 1
   _fullHealthSprite: {fileID: 21300000, guid: 2d4ec9579e6c3f340a53ed9f6e189801, type: 3}
   _halfHealthSprite: {fileID: 21300000, guid: f5867cc3617b7be458e710db1f55e255, type: 3}
-  _noHealthSprite: {fileID: 0}
+  _noHealthSprite: {fileID: 21300000, guid: c25fbca7bd686084585fc2d60ab8c9df, type: 3}
   _renderer: {fileID: 4246901418853627213}
 --- !u!114 &7088250125341682851
 MonoBehaviour:
@@ -646,7 +646,7 @@ MonoBehaviour:
   _maxHealth: 1
   _fullHealthSprite: {fileID: 21300000, guid: 14799a49e3e326e4d85ecfc8c683d72d, type: 3}
   _halfHealthSprite: {fileID: 21300000, guid: 71d61a6979fb1124daab676666c32140, type: 3}
-  _noHealthSprite: {fileID: 0}
+  _noHealthSprite: {fileID: 21300000, guid: c25fbca7bd686084585fc2d60ab8c9df, type: 3}
   _renderer: {fileID: 2582977710686721849}
 --- !u!114 &5677286283118396997
 MonoBehaviour:
@@ -819,7 +819,7 @@ MonoBehaviour:
   _maxHealth: 1
   _fullHealthSprite: {fileID: 21300000, guid: ee9c9ec3b1f1d5c429f7d1ab91d1e382, type: 3}
   _halfHealthSprite: {fileID: 21300000, guid: 06cb5940fe2e9c34380f4524532091a2, type: 3}
-  _noHealthSprite: {fileID: 0}
+  _noHealthSprite: {fileID: 21300000, guid: c25fbca7bd686084585fc2d60ab8c9df, type: 3}
   _renderer: {fileID: 4747437981942820576}
 --- !u!114 &7221902572438569676
 MonoBehaviour:

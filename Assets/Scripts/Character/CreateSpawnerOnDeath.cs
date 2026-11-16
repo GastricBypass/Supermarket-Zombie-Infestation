@@ -1,23 +1,11 @@
 ﻿using UnityEngine;
 
-public class ExplodeOnDeath : MonoBehaviour
+public class CreateSpawnerOnDeath : OnDeathEffect
 {
     [SerializeField]
     private EnemySpawner _enemySpawnerPrefab;
 
-    private Character _character;
-
-    private void Awake()
-    {
-        if (_character == null)
-        {
-            _character = GetComponent<Character>();
-        }
-
-        _character.OnDeath += OnDeath;
-    }
-
-    private void OnDeath()
+    protected override void OnDeath()
     {
         var newSpawner = Instantiate(_enemySpawnerPrefab);
         newSpawner.transform.position = new Vector3(

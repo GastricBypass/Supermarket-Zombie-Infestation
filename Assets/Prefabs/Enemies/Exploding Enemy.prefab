@@ -32,6 +32,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Exploding Enemy
       objectReference: {fileID: 0}
+    - target: {fileID: 5151370062876883266, guid: c1b95c34e51ce3248ace122258165f66, type: 3}
+      propertyPath: _meleeAttack.DamageLayers.m_Bits
+      value: 1024
+      objectReference: {fileID: 0}
     - target: {fileID: 7982683124660768525, guid: c1b95c34e51ce3248ace122258165f66, type: 3}
       propertyPath: m_Size.x
       value: 1
@@ -71,7 +75,21 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3984881010253904471, guid: c1b95c34e51ce3248ace122258165f66, type: 3}
       insertIndex: 4
       addedObject: {fileID: 1264267710844251279}
+    - targetCorrespondingSourceObject: {fileID: 3984881010253904471, guid: c1b95c34e51ce3248ace122258165f66, type: 3}
+      insertIndex: 5
+      addedObject: {fileID: 3361683908862813811}
   m_SourcePrefab: {fileID: 100100000, guid: c1b95c34e51ce3248ace122258165f66, type: 3}
+--- !u!114 &1048512672994693796 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7012342188829100820, guid: c1b95c34e51ce3248ace122258165f66, type: 3}
+  m_PrefabInstance: {fileID: 8060819539744315824}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6381860720721454055}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c6172f505ba297441972603f2038ec11, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Character
 --- !u!1 &6381860720721454055 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3984881010253904471, guid: c1b95c34e51ce3248ace122258165f66, type: 3}
@@ -89,4 +107,32 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b533b7c72a4a0d4388662fa588b64dc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ExplodeOnDeath
+  _character: {fileID: 1048512672994693796}
   _enemySpawnerPrefab: {fileID: 758435050315796699, guid: d271b94005aeeab4da75ac0a4e5d6c65, type: 3}
+--- !u!114 &3361683908862813811
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6381860720721454055}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57e426afb0c145c4ba6a519cf624b795, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DirtyAreaOnDeath
+  _character: {fileID: 1048512672994693796}
+  DirtyAreasAttack:
+    DamageLayers:
+      serializedVersion: 2
+      m_Bits: 1024
+    BlockingLayers:
+      serializedVersion: 2
+      m_Bits: 1
+    Damage: -1
+    AmmoPerShot: 0
+    Delay: 0
+    Cooldown: 0
+    Hitbox: {x: 4, y: 4}
+    OffsetDistance: 0
+    _cleanAreaMaskPrefab: {fileID: 0}
