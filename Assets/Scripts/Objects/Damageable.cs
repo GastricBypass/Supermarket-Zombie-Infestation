@@ -13,6 +13,13 @@ public abstract class Damageable : MonoBehaviour
     public event Action OnDeath; // TODO: This is going to eat performance to have events on so many enemies
     public event Action OnHealthChanged;
 
+    public Collider2D Collider { get; private set; }
+
+    protected virtual void Awake()
+    {
+        Collider = GetComponent<Collider2D>();
+    }
+
     public virtual void TakeDamage(float damage)
     {
         if (_currentHealth == 0 && damage >= 0)
@@ -23,6 +30,7 @@ public abstract class Damageable : MonoBehaviour
         }
 
         _currentHealth -= damage;
+        Debug.Log($"{name} takes {damage} damage");
 
         if (_currentHealth <= 0)
         {

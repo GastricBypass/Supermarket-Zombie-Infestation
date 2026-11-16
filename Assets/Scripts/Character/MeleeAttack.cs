@@ -26,7 +26,7 @@ public class MeleeAttack : Attack
             if (hit.TryGetComponent<Damageable>(out var damageable) &&
                 PhysicsUtility.HasLineOfSight(attackerPosition, hit.transform.position, BlockingLayers))
             {
-                damageable.TakeDamage(Damage);
+                DealDamage(damageable, attackerPosition);
             }
         }
     }

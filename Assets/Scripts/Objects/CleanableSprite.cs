@@ -12,8 +12,10 @@ public class CleanableSprite : Damageable
     [SerializeField]
     public SpriteRenderer _renderer;
 
-    private void Start()
+    protected override void Awake()
     {
+        base.Awake();
+
         if (_renderer == null)
         {
             _renderer = GetComponent<SpriteRenderer>();

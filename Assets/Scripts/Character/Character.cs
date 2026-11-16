@@ -28,21 +28,20 @@ public class Character : Damageable
     public float CurrentHealth => _currentHealth;
     public float MaxAmmo => _ammoReserveMax;
     public float CurrentAmmo => _ammoReserve;
+    public Vector2 AimDirection => _inputAimDirection;
 
     public List<Interactable> NearbyInteractables { get; private set; } = new List<Interactable>();
 
     public float MoveSpeedMultiplier { get; set; } = 1;
 
-    public Collider2D Collider { get; private set; }
-
-    private void Awake()
+    protected override void Awake()
     {
+        base.Awake();
+
         if (_rigidbody == null)
         {
             _rigidbody = GetComponent<Rigidbody2D>();
         }
-
-        Collider = GetComponent<Collider2D>();
     }
 
     private void FixedUpdate()
