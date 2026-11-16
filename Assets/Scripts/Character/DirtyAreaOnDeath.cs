@@ -3,7 +3,7 @@
 public class DirtyAreaOnDeath : OnDeathEffect
 {
     [SerializeField]
-    private MeleeAttack DirtyAreasAttack;
+    private RadialAttack DirtyAreasAttack;
 
     protected override void OnDeath()
     {

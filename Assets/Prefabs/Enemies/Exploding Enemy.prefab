@@ -133,6 +133,8 @@ MonoBehaviour:
     AmmoPerShot: 0
     Delay: 0
     Cooldown: 0
-    Hitbox: {x: 4, y: 4}
+    DamageFalloffRanges:
+    - Range: 2
+      DamageMultiplier: 0.5
+    AttackRadius: 4
     OffsetDistance: 0
-    _cleanAreaMaskPrefab: {fileID: 0}
