@@ -16,6 +16,7 @@ public class Mess : MonoBehaviour
         }
 
         _damageable.OnDeath += OnDeath;
+        _damageable.OnRevive += OnRevive;
 
         MessTracker.Instance.MessRemaining += _messValue;
     }
@@ -23,5 +24,10 @@ public class Mess : MonoBehaviour
     private void OnDeath()
     {
         MessTracker.Instance.MessRemaining -= _messValue;
+    }
+
+    private void OnRevive()
+    {
+        MessTracker.Instance.MessRemaining += _messValue;
     }
 }

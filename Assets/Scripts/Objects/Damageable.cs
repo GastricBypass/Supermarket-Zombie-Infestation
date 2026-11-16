@@ -10,7 +10,8 @@ public abstract class Damageable : MonoBehaviour
 
     // this event could be static and we could subscribe to check WHO died? Is that any better?
     // or we could bring in a DeathEffect class and give this class a list of those to run on death
-    public event Action OnDeath; // TODO: This is going to eat performance to have events on so many enemies
+    public event Action OnDeath; // TODO: This could eat performance to have events on so many enemies
+    public event Action OnRevive;
     public event Action OnHealthChanged;
 
     public Collider2D Collider { get; private set; }
@@ -22,11 +23,19 @@ public abstract class Damageable : MonoBehaviour
 
     public virtual void TakeDamage(float damage)
     {
-        if (_currentHealth == 0 && damage >= 0)
+        if (_currentHealth == 0)
         {
-            // if we're already dead, don't constantly trigger the OnDeath effects
-            // but allow the damageable to be healed if the damage is negative.
-            return;
+            if (damage >= 0)
+            {
+                // if we're already dead, don't constantly trigger the OnDeath effects
+                // but allow the damageable to be healed if the damage is negative.
+                return;
+            }
+            else
+            {
+                // damage is negative, so we're healing while dead and we should trigger revive
+                OnRevive();
+            }
         }
 
         _currentHealth -= damage;
@@ -54,5 +63,10 @@ public abstract class Damageable : MonoBehaviour
     public virtual void Die()
     {
         OnDeath?.Invoke();
+    }
+
+    public virtual void Revive()
+    {
+        OnRevive?.Invoke();
     }
 }
