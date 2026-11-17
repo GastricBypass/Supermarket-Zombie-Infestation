@@ -32,10 +32,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Exploding Enemy
       objectReference: {fileID: 0}
-    - target: {fileID: 5151370062876883266, guid: c1b95c34e51ce3248ace122258165f66, type: 3}
-      propertyPath: _meleeAttack.DamageLayers.m_Bits
-      value: 1024
-      objectReference: {fileID: 0}
     - target: {fileID: 7982683124660768525, guid: c1b95c34e51ce3248ace122258165f66, type: 3}
       propertyPath: m_Size.x
       value: 1
