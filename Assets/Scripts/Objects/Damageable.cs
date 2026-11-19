@@ -1,7 +1,7 @@
 ﻿using System;
 using UnityEngine;
 
-public abstract class Damageable : MonoBehaviour
+public class Damageable : MonoBehaviour
 {
     [SerializeField]
     protected float _currentHealth = 1;
@@ -13,6 +13,9 @@ public abstract class Damageable : MonoBehaviour
     public event Action OnDeath; // TODO: This could eat performance to have events on so many enemies
     public event Action OnRevive;
     public event Action OnHealthChanged;
+
+    public float MaxHealth => _maxHealth;
+    public float CurrentHealth => _currentHealth;
 
     public Collider2D Collider { get; private set; }
 

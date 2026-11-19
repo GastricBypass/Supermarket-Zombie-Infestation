@@ -24,8 +24,6 @@ public class Character : Damageable
 
     public Action OnAmmoChanged;
 
-    public float MaxHealth => _maxHealth;
-    public float CurrentHealth => _currentHealth;
     public float MaxAmmo => _ammoReserveMax;
     public float CurrentAmmo => _ammoReserve;
     public Vector2 AimDirection => _inputAimDirection;

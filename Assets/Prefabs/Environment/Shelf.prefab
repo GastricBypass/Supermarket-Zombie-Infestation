@@ -156,6 +156,7 @@ GameObject:
   - component: {fileID: 208024941068784983}
   - component: {fileID: 7241513612806051527}
   - component: {fileID: 9169736632168943428}
+  - component: {fileID: 2685347005413241734}
   m_Layer: 10
   m_Name: 2 - temp shelf - dirty
   m_TagString: Untagged
@@ -316,6 +317,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Mess
   _damageable: {fileID: 7241513612806051527}
   _messValue: 1
+--- !u!114 &2685347005413241734
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2837605155405336917}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9ce995bc46cd5443a00ccd0f23ada89, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpreaderSpawner
+  _damageable: {fileID: 7241513612806051527}
+  _spreaderPrefab: {fileID: 5741786791730028173, guid: ee1390e99fe586945a9199d0de9bff2d, type: 3}
+  _spawnIntervalRange: {x: 60, y: 120}
+  _spawnAreaRange: {x: 1, y: 0.5}
 --- !u!1 &7305114644239725510
 GameObject:
   m_ObjectHideFlags: 0
@@ -329,6 +346,7 @@ GameObject:
   - component: {fileID: 3186299359028167251}
   - component: {fileID: 1771501171559221676}
   - component: {fileID: 7088250125341682851}
+  - component: {fileID: 3418942758117672353}
   m_Layer: 10
   m_Name: 2 - temp shelf - dirty (1)
   m_TagString: Untagged
@@ -489,6 +507,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Mess
   _damageable: {fileID: 1771501171559221676}
   _messValue: 1
+--- !u!114 &3418942758117672353
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7305114644239725510}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9ce995bc46cd5443a00ccd0f23ada89, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpreaderSpawner
+  _damageable: {fileID: 1771501171559221676}
+  _spreaderPrefab: {fileID: 5741786791730028173, guid: ee1390e99fe586945a9199d0de9bff2d, type: 3}
+  _spawnIntervalRange: {x: 60, y: 120}
+  _spawnAreaRange: {x: 1, y: 0.5}
 --- !u!1 &7501907364328600483
 GameObject:
   m_ObjectHideFlags: 0
@@ -502,6 +536,7 @@ GameObject:
   - component: {fileID: 4716013674334483346}
   - component: {fileID: 2381492770347698697}
   - component: {fileID: 5677286283118396997}
+  - component: {fileID: 8150489635572554284}
   m_Layer: 10
   m_Name: 2 - temp shelf - dirty (3)
   m_TagString: Untagged
@@ -662,6 +697,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Mess
   _damageable: {fileID: 2381492770347698697}
   _messValue: 1
+--- !u!114 &8150489635572554284
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7501907364328600483}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9ce995bc46cd5443a00ccd0f23ada89, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpreaderSpawner
+  _damageable: {fileID: 2381492770347698697}
+  _spreaderPrefab: {fileID: 5741786791730028173, guid: ee1390e99fe586945a9199d0de9bff2d, type: 3}
+  _spawnIntervalRange: {x: 60, y: 120}
+  _spawnAreaRange: {x: 1, y: 0.5}
 --- !u!1 &7871994056992966733
 GameObject:
   m_ObjectHideFlags: 0
@@ -675,6 +726,7 @@ GameObject:
   - component: {fileID: 5654950411400265454}
   - component: {fileID: 5623398483603023151}
   - component: {fileID: 7221902572438569676}
+  - component: {fileID: 8906506382696977451}
   m_Layer: 10
   m_Name: 2 - temp shelf - dirty (2)
   m_TagString: Untagged
@@ -835,3 +887,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Mess
   _damageable: {fileID: 5623398483603023151}
   _messValue: 1
+--- !u!114 &8906506382696977451
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7871994056992966733}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9ce995bc46cd5443a00ccd0f23ada89, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpreaderSpawner
+  _damageable: {fileID: 5623398483603023151}
+  _spreaderPrefab: {fileID: 5741786791730028173, guid: ee1390e99fe586945a9199d0de9bff2d, type: 3}
+  _spawnIntervalRange: {x: 60, y: 120}
+  _spawnAreaRange: {x: 1, y: 0.5}

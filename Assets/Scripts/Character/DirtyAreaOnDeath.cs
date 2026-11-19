@@ -3,10 +3,10 @@
 public class DirtyAreaOnDeath : OnDeathEffect
 {
     [SerializeField]
-    private RadialAttack DirtyAreasAttack;
+    private RadialAttack _dirtyAreasAttack;
 
     protected override void OnDeath()
     {
-        DirtyAreasAttack.DoAttack(_character.transform.position, _character.AimDirection);
+        _dirtyAreasAttack.DoAttack(_character.transform.position, _character.AimDirection);
     }
 }

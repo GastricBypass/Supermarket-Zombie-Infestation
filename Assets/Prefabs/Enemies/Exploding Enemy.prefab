@@ -118,7 +118,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DirtyAreaOnDeath
   _character: {fileID: 1048512672994693796}
-  DirtyAreasAttack:
+  _dirtyAreasAttack:
     DamageLayers:
       serializedVersion: 2
       m_Bits: 1024
