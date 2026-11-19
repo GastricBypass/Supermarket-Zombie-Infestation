@@ -186,6 +186,7 @@ MonoBehaviour:
     AmmoPerShot: 3
     Delay: 0
     Cooldown: 0.5
+    DamageFalloffRanges: []
     Range: 10
   _cleanAttack:
     DamageLayers:
@@ -198,6 +199,9 @@ MonoBehaviour:
     AmmoPerShot: 0.25
     Delay: 0
     Cooldown: 0.1
+    DamageFalloffRanges:
+    - Range: 2
+      DamageMultiplier: 0.5
     Hitbox: {x: 1, y: 3}
     OffsetDistance: 1.5
     _cleanAreaMaskPrefab: {fileID: 4691963365561415729, guid: df6aa7d4880d63943829035fed910e1b, type: 3}
