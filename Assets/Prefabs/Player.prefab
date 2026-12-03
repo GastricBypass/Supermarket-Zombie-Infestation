@@ -157,7 +157,7 @@ Transform:
   m_GameObject: {fileID: 5109915476819119969}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0.19999999}
+  m_LocalPosition: {x: 0.175, y: 0.175, z: 0.19999999}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -258,6 +258,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerArmController
   Animator: {fileID: 8746669712139841738}
+  rotationPivot: {x: 0, y: 0, z: 0}
 --- !u!1 &5412108964904665737
 GameObject:
   m_ObjectHideFlags: 0
@@ -514,7 +515,7 @@ Transform:
   m_GameObject: {fileID: 8427994106412398929}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -0.20000005}
+  m_LocalPosition: {x: -0.21, y: 0.175, z: -0.20000005}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -615,6 +616,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerArmController
   Animator: {fileID: 8753802710978880643}
+  rotationPivot: {x: 0, y: 0, z: 0}
 --- !u!1 &8735139912254814580
 GameObject:
   m_ObjectHideFlags: 0
