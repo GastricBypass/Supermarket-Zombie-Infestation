@@ -7,6 +7,13 @@ public class Player : MonoBehaviour
     private Character _character;
 
     [SerializeField]
+    private PlayerTorsoController _torsoController;
+    [SerializeField]
+    private PlayerArmController _leftArmController;
+    [SerializeField]
+    private PlayerArmController _rightArmController;
+
+    [SerializeField]
     private PlayerInput _playerInput;
 
     [SerializeField]
@@ -86,8 +93,10 @@ public class Player : MonoBehaviour
 
         if (nextAimDirection != Vector2.zero)
         {
-            _character.QueueAim(nextAimDirection.normalized); // TODO: normalize? shouldn't matter
+            _character.QueueAim(nextAimDirection.normalized);
         }
+
+        _torsoController.SetDirection(nextAimDirection.x);
     }
 
     private void Move(Vector2 moveVector)
