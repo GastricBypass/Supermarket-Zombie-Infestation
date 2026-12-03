@@ -2,6 +2,11 @@
 
 public class AnimationController : MonoBehaviour
 {
+    [SerializeField]
+    protected Animator Animator;
+
+    public CharacterDirection Direction { get; private set; }
+
     public void SetDirection(float xDirection)
     {
         if (xDirection > 0)
@@ -18,6 +23,8 @@ public class AnimationController : MonoBehaviour
 
     public void SetDirection(CharacterDirection direction)
     {
+        Direction = direction;
+
         if (direction == CharacterDirection.Left)
         {
             transform.localScale = new Vector3(-1, transform.localScale.y, transform.localScale.z);
