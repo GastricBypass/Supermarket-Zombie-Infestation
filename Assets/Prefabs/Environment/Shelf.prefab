@@ -331,7 +331,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SpreaderSpawner
   _damageable: {fileID: 7241513612806051527}
   _spreaderPrefab: {fileID: 5741786791730028173, guid: ee1390e99fe586945a9199d0de9bff2d, type: 3}
-  _spawnIntervalRange: {x: 60, y: 120}
+  _spawnIntervalRange: {x: 60, y: 180}
   _spawnAreaRange: {x: 1, y: 0.5}
 --- !u!1 &7305114644239725510
 GameObject:

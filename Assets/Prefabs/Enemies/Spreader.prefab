@@ -159,7 +159,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Spreader
   _currentHealth: 1
   _maxHealth: 1
-  AttackIntervalRange: {x: 10, y: 20}
+  _attackIntervalRange: {x: 10, y: 20}
   _dirtyAreasAttack:
     DamageLayers:
       serializedVersion: 2
