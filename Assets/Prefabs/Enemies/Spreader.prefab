@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 7235209369574990384}
   - component: {fileID: 7910809715714788848}
   - component: {fileID: 5741786791730028173}
-  m_Layer: 10
+  m_Layer: 8
   m_Name: Spreader
   m_TagString: Untagged
   m_Icon: {fileID: 0}
