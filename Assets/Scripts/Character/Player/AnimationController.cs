@@ -34,6 +34,11 @@ public class AnimationController : MonoBehaviour
             transform.localScale = new Vector3(1, transform.localScale.y, transform.localScale.z);
         }
     }
+
+    public void SetRunning(bool running)
+    {
+        Animator.SetBool("Running", running);
+    }
 }
 
 public enum CharacterDirection

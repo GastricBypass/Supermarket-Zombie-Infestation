@@ -521,7 +521,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SpreaderSpawner
   _damageable: {fileID: 1771501171559221676}
   _spreaderPrefab: {fileID: 5741786791730028173, guid: ee1390e99fe586945a9199d0de9bff2d, type: 3}
-  _spawnIntervalRange: {x: 60, y: 120}
+  _spawnIntervalRange: {x: 60, y: 180}
   _spawnAreaRange: {x: 1, y: 0.5}
 --- !u!1 &7501907364328600483
 GameObject:
@@ -711,7 +711,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SpreaderSpawner
   _damageable: {fileID: 2381492770347698697}
   _spreaderPrefab: {fileID: 5741786791730028173, guid: ee1390e99fe586945a9199d0de9bff2d, type: 3}
-  _spawnIntervalRange: {x: 60, y: 120}
+  _spawnIntervalRange: {x: 60, y: 180}
   _spawnAreaRange: {x: 1, y: 0.5}
 --- !u!1 &7871994056992966733
 GameObject:
@@ -901,5 +901,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SpreaderSpawner
   _damageable: {fileID: 5623398483603023151}
   _spreaderPrefab: {fileID: 5741786791730028173, guid: ee1390e99fe586945a9199d0de9bff2d, type: 3}
-  _spawnIntervalRange: {x: 60, y: 120}
+  _spawnIntervalRange: {x: 60, y: 180}
   _spawnAreaRange: {x: 1, y: 0.5}

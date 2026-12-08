@@ -7,7 +7,7 @@ public class SpreaderSpawner : MonoBehaviour
     [SerializeField]
     private Spreader _spreaderPrefab;
     [SerializeField]
-    private Vector2 _spawnIntervalRange = new Vector2(60, 120);
+    private Vector2 _spawnIntervalRange = new Vector2(60, 180);
     [SerializeField]
     private Vector2 _spawnAreaRange = new Vector2(1, 1);
 
