@@ -130,6 +130,7 @@ public class Player : MonoBehaviour
     private void Move(Vector2 moveVector)
     {
         _character.QueueMove(moveVector);
+        _torsoController.Running = moveVector.magnitude > 0;
     }
 
     private void Attack()

@@ -47,8 +47,12 @@ public class Character : Damageable
     private void FixedUpdate()
     {
         _rigidbody.linearVelocity = _inputMoveDirection * _speed * MoveSpeedMultiplier;
-        _baseAnimation?.SetDirection(_inputMoveDirection.x);
-        _baseAnimation?.SetRunning(_rigidbody.linearVelocity.magnitude > 0);
+
+        if (_baseAnimation != null)
+        {
+            _baseAnimation.SetDirection(_inputMoveDirection.x);
+            _baseAnimation.Running = _inputMoveDirection.magnitude > 0;
+        }
 
         if (_inputAttack != null)
         {
