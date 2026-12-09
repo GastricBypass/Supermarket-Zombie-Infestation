@@ -48,10 +48,9 @@ public class AnimationController : MonoBehaviour
             transform.localScale = new Vector3(1, transform.localScale.y, transform.localScale.z);
         }
     }
-}
 
-public enum CharacterDirection
-{
-    Left,
-    Right
+    public void SetBool(string name, bool value)
+    {
+        Animator.SetBool(name, value);
+    }
 }
